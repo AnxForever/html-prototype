@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "query": "我下周要给客户演示一个销售 dashboard,你能帮我做一个 HTML 原型吗?要有 4 个 KPI 卡、30 天趋势图、最近订单列表。",
+    "should_trigger": true,
+    "rationale": "直接命中'HTML 原型'触发短语 + dashboard layout 关键词"
+  },
+  {
+    "id": 2,
+    "query": "做个页面 demo 看看效果,大致是个 SaaS 产品的登录页和注册流程。",
+    "should_trigger": true,
+    "rationale": "命中'页面 demo'触发短语"
+  },
+  {
+    "id": 3,
+    "query": "mockup 一下,做一个订单管理后台,4 个 KPI + 趋势图 + 列表筛选。",
+    "should_trigger": true,
+    "rationale": "命中'mockup'触发短语"
+  },
+  {
+    "id": 4,
+    "query": "做个 dashboard 看看,要有 4 个数据概览和一个图表,简单点就行。",
+    "should_trigger": true,
+    "rationale": "提到 dashboard + 关键组件(KPI + 图表)"
+  },
+  {
+    "id": 5,
+    "query": "出个落地页,产品名叫 FlowForge,定位 AI 自动生成工作流,需要 hero + 3 个特性 + CTA。",
+    "should_trigger": true,
+    "rationale": "命中'落地页'触发短语 + 完整结构描述"
+  },
+  {
+    "id": 6,
+    "query": "做一个政务门户的首页原型,蓝色顶栏、左侧菜单、4 个数据概览、通知表格。",
+    "should_trigger": true,
+    "rationale": "命中'政务门户'关键词 → 自动识别 gov-portal 风格"
+  },
+  {
+    "id": 7,
+    "query": "做一个 3 步注册流程,第 1 步填手机号,第 2 步输验证码,第 3 步成功。要有步骤条。",
+    "should_trigger": true,
+    "rationale": "明确的多步表单 + 关键组件(步骤条)"
+  },
+  {
+    "id": 8,
+    "query": "做个订单详情页原型,左边显示商品清单,右边显示订单信息和客户信息。",
+    "should_trigger": true,
+    "rationale": "提到'详情页原型' + 关键结构"
+  },
+  {
+    "id": 9,
+    "query": "can you create a quick HTML mockup for a settings page with a few form fields and a save button?",
+    "should_trigger": true,
+    "rationale": "英文命中'mockup' + 明确页面类型"
+  },
+  {
+    "id": 10,
+    "query": "帮我把这个原型改成暗色科技感,加个霓虹光效。",
+    "should_trigger": true,
+    "rationale": "提到'原型' + 风格迭代请求(虽然暗色科技感 v0.1 没,但应触发并解释)"
+  },
+  {
+    "id": 11,
+    "query": "帮我写一个 React 组件,是一个 dashboard,4 个 KPI 卡 + 1 个图表。",
+    "should_trigger": false,
+    "rationale": "**near-miss**: 关键词命中(dashboard/KPI/图表),但明确要 React 组件,应走 frontend-patterns 而非单文件 HTML 原型"
+  },
+  {
+    "id": 12,
+    "query": "设计一个登录页,只要给我看看布局,不用真的写出来。",
+    "should_trigger": false,
+    "rationale": "**near-miss**: 包含'登录页'关键词,但用户明确要'看看布局'(ASCII wireframe 即可),不要 HTML 输出"
+  },
+  {
+    "id": 13,
+    "query": "帮我做一个 PPT,介绍我们公司的销售 dashboard,有 10 页左右。",
+    "should_trigger": false,
+    "rationale": "**near-miss**: 包含'dashboard'关键词,但明确要 PPT(guizang-ppt-skill),不是 HTML 原型"
+  },
+  {
+    "id": 14,
+    "query": "我后端 API 写好了,/api/orders 返回 {code, data, message}。前端怎么调用?",
+    "should_trigger": false,
+    "rationale": "**near-miss**: 不直接命中,但用户描述的'前端调用'应走 frontend-patterns + backend-patterns,不是单文件 HTML 原型"
+  },
+  {
+    "id": 15,
+    "query": "用 Tailwind 帮我写一个好看的按钮组件,带 hover 态。",
+    "should_trigger": false,
+    "rationale": "**near-miss**: 包含'组件'和视觉相关关键词,但要的是 React/Tailwind 组件,不是单文件原型;走 frontend-patterns"
+  },
+  {
+    "id": 16,
+    "query": "把这个 Figma 设计稿(链接)转成代码。",
+    "should_trigger": false,
+    "rationale": "**near-miss**: 隐含要 HTML/代码,但'Figma 转代码'不在 v0.1 范围(要做应明确告知用户能力边界)"
+  },
+  {
+    "id": 17,
+    "query": "给项目加一个'用户管理'页面,React + TypeScript,要接入我们的 API。",
+    "should_trigger": false,
+    "rationale": "**near-miss**: 包含'页面'关键词,但明确是项目级开发(React + TS + 真实 API),不是单文件原型"
+  },
+  {
+    "id": 18,
+    "query": "这个原型方案能做成正式产品吗?",
+    "should_trigger": false,
+    "rationale": "**near-miss**: 包含'原型'关键词,但用户问的是'原型是否可行/能产品化',不是'做原型'。"
+  },
+  {
+    "id": 19,
+    "query": "用 AI 画一个 UI 界面,要像素级完美的高保真设计稿。",
+    "should_trigger": false,
+    "rationale": "**near-miss**: 包含'UI 界面'和'AI',但'高保真'超出 v0.1 范围(我们做低保真可点击 demo),应解释"
+  },
+  {
+    "id": 20,
+    "query": "bootstrap 5 怎么写一个 navbar?给我个模板看看。",
+    "should_trigger": false,
+    "rationale": "**near-miss**: 包含'模板'和视觉相关,但明确指定 Bootstrap 5(应走 frontend-patterns 或 raw HTML snippet),不是本 skill 范围"
+  }
+]

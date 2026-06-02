@@ -1,0 +1,70 @@
+{
+  "skill_name": "html-prototype",
+  "evals": [
+    {
+      "id": 1,
+      "name": "dashboard-saas",
+      "prompt": "我下周要给客户演示一个销售 dashboard,你能快速帮我做一个 HTML 原型吗?需要 4 个 KPI 卡(总销售额、订单数、新增用户、转化率),再来一个 30 天销售趋势图,右边放一个最近 10 条订单的列表。",
+      "expected_output": "A single-file HTML at the user-specified path (e.g. ~/Desktop/sales-dashboard/index.html) that opens in a browser with: 4 KPI cards showing the named metrics with up/down trend indicators, a 30-day trend chart rendered with Chart.js, and a right-side list of 10 recent orders with mock data (Chinese names, realistic amounts, status badges).",
+      "files": [],
+      "expectations": [
+        "Output is a single self-contained .html file (with optional data-helpers.js and chart-helper.js siblings)",
+        "The 4 KPI cards include exactly: 总销售额, 订单数, 新增用户, 转化率 — with realistic numbers and trend indicators (↑/↓)",
+        "The trend chart is rendered via Chart.js (loaded from CDN) inside a container with position:relative and an explicit height",
+        "The right-side orders list contains exactly 10 entries with mock data using HP.mockList",
+        "The visual style is clean-modern (default; the user did not mention 政务/政府/内网)",
+        "The file passes scripts/validate-prototype.mjs (exit 0)",
+        "The skill asked at most 2 clarifying questions before producing output (style + page type)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "landing-saas-product",
+      "prompt": "我们做一个新的 SaaS 产品叫 FlowForge,定位是\"用 AI 自动生成工作流\"。帮我做个落地页 HTML 原型,要有一个大的 hero 区(标题+副标题+两个 CTA 按钮),下面 3 列特性,再来一排客户 logo 墙,最后底部一个 CTA。",
+      "expected_output": "A single-file HTML landing page with: large hero (badge + headline '用 AI 自动生成工作流' or similar + subhead + '免费试用' and '观看演示' CTAs), 3-column features section (cards with icons), a customer logo wall (placeholder gray blocks, not external images), and a bottom CTA section.",
+      "files": [],
+      "expectations": [
+        "Output is a single .html file",
+        "Hero section takes up the first viewport (min-height: 100vh or equivalent)",
+        "There are exactly 2 CTA buttons in the hero: one primary ('免费试用' or similar) + one outline/secondary ('观看演示' or similar)",
+        "3 feature cards below hero, each with an icon and short description",
+        "Logo wall uses placeholder gray blocks, NOT external image URLs",
+        "Bottom CTA section is visually distinct from the rest",
+        "The file passes validate-prototype.mjs",
+        "The skill recognized this as a landing page (not dashboard) and used the landing layout from references/layouts.md"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "form-flow-3step-registration",
+      "prompt": "做一个用户注册的 3 步表单原型:第 1 步填姓名和手机号,第 2 步填邮箱和验证码,第 3 步显示注册成功。要有步骤条,上一步下一步按钮能切换,必填项要校验。",
+      "expected_output": "A single-file HTML form wizard with: 3-step progress bar at top (current step highlighted, completed steps shown with checkmark), step 1 panel with name + phone fields (both required), step 2 panel with email + verification code + '发送验证码' button, step 3 success panel with checkmark icon. Form validation prevents advancing with empty required fields and shows toast on error.",
+      "files": [],
+      "expectations": [
+        "Output is a single .html file",
+        "Step indicator at top shows 3 steps; current step is highlighted with primary color, completed steps show checkmark (✓)",
+        "All required fields have * indicator and validation (empty submission shows error toast)",
+        "Previous/Next buttons work and update the step indicator",
+        "Step 3 shows a success state (checkmark icon + '注册成功' message)",
+        "Form validation is implemented (not just visual mockup)",
+        "The file passes validate-prototype.mjs"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "gov-portal-style-auto-detect",
+      "prompt": "做一个政务门户的首页原型,要有顶栏(政府蓝)、左侧菜单、欢迎横幅、4 个数据概览(待办/已办/通知/访问量)、最新通知表格。",
+      "expected_output": "A single-file HTML in gov-portal style with: top blue navigation bar (height ~56px, primary color #1e88e5), left sidebar with grouped menu items (工作台/业务办理/管理), main content area with welcome banner, 4 data stat tiles, and a notifications table with tag-colored status indicators.",
+      "files": [],
+      "expectations": [
+        "The skill automatically chose gov-portal style (not clean-modern) based on the keyword '政务'",
+        "Output is a single .html file",
+        "Top nav has the gov-portal primary color (1e88e5 or similar blue), not the clean-modern 2563eb",
+        "Left sidebar has grouped menu items (with menu-group-title)",
+        "Notifications table uses .audit-table class with .tag-* colored statuses (not emoji)",
+        "No external fonts (gov-portal uses system font stack)",
+        "The file passes validate-prototype.mjs"
+      ]
+    }
+  ]
+}

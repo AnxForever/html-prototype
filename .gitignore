@@ -1,0 +1,29 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (虽然 skill 本身不依赖 node_modules, 防止误提交)
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# 测试/临时文件
+*.tmp
+*.bak
+test-output/
+playwright-report/
+.playwright-mcp/
+.playwright-cli/
+
+# 不要提交真实客户数据到 examples
+**/real-customer-data/
+**/confidential/
